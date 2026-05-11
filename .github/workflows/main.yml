@@ -9,8 +9,10 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
-      - run: gradle build
+      - name: Run gradle build
+        run: gradle build
+        working-directory: bmod
       - uses: actions/upload-artifact@v4
         with:
           name: bmod-jar
-          path: build/libs/bmod-1.0.0.jar
+          path: bmod/build/libs/bmod-1.0.0.jar
